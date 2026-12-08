@@ -5,13 +5,13 @@
 #include <set>
 #include <vector>
 
-class Numerical_Board : public bgf::Board<int> {
+class Numericalboard : public bgf::Board<int> {
 private:
     int blank_symbol = 0;
     std::set<int> used_numbers;
 
 public:
-    Numerical_Board();
+    Numericalboard();
 
     bool update_board(const bgf::Move<int>& move) override;
     bool is_win(const bgf::Player<int>& player) const override;
