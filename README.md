@@ -2,6 +2,10 @@
 
 A two-player C++17 console application integrating two Tic-Tac-Toe variants into a single unified CLI menu using `bgf::GameEngine` from `BoardGame_Framework.h`.
 
+## 📸 Preview
+
+![Main Menu](menu.png)
+
 ## 🕹️ Games Included
 
 1. **♾️ Infinity Tic-Tac-Toe** (`Infinity_Board`, `Infinity_UI`)
