@@ -1,6 +1,6 @@
 #include "Numericalboard.h"
 
-Numerical_Board::Numerical_Board() : bgf::Board<int>(3, 3, 0) {
+Numericalboard::Numericalboard() : bgf::Board<int>(3, 3, 0) {
     for (int i = 0; i < rows; ++i) {
         for (int j = 0; j < columns; ++j) {
             board[i][j] = blank_symbol;
@@ -8,7 +8,7 @@ Numerical_Board::Numerical_Board() : bgf::Board<int>(3, 3, 0) {
     }
 }
 
-bool Numerical_Board::update_board(const bgf::Move<int>& move) {
+bool Numericalboard::update_board(const bgf::Move<int>& move) {
     int x = move.get_x();
     int y = move.get_y();
     int num = move.get_symbol();
@@ -34,7 +34,7 @@ bool Numerical_Board::update_board(const bgf::Move<int>& move) {
     return true;
 }
 
-bool Numerical_Board::is_win(const bgf::Player<int>&) const {
+bool Numericalboard::is_win(const bgf::Player<int>&) const {
     for (int i = 0; i < 3; ++i) {
         if (board[i][0] && board[i][1] && board[i][2] &&
             board[i][0] + board[i][1] + board[i][2] == 15)
@@ -56,11 +56,11 @@ bool Numerical_Board::is_win(const bgf::Player<int>&) const {
     return false;
 }
 
-bool Numerical_Board::is_draw(const bgf::Player<int>& player) const {
+bool Numericalboard::is_draw(const bgf::Player<int>& player) const {
     return (n_moves == 9 && !is_win(player));
 }
 
-std::vector<bgf::Move<int>> Numerical_Board::get_valid_moves(int) const {
+std::vector<bgf::Move<int>> Numericalboard::get_valid_moves(int) const {
     std::vector<bgf::Move<int>> moves;
 
     for (int num = 1; num <= 9; ++num) {
