@@ -2,6 +2,8 @@
 #include "INFINITY_XO_CLASSES.h"
 #include "NumericalXOConsoleUI.h"
 #include "Numericalboard.h"
+#include "FourByFourXO.h"
+#include "PyramidXO.h"
 
 #include <array>
 #include <iostream>
@@ -34,33 +36,22 @@ int read_menu_choice(int min_choice, int max_choice) {
     }
   }
 
-  std::string prompt_human_name(const std::string &label) {
-    std::string name;
-    while (true) {
-      std::cout << "Enter " << label << " name: ";
-      if (!std::getline(std::cin >> std::ws, name)) {
-        return label;
-      }
-      if (!name.empty()) {
-        return name;
-      }
-    }
-  }
-
   void display_welcome_screen() {
     std::cout << "========================================\n"
               << "      CS213 Board Games Collection      \n"
               << "========================================\n"
-              << "Two-Player Human Mode\n\n";
+              << "Human and Computer Players\n\n";
   }
 
   int display_main_menu() {
     std::cout << "Select a game to play:\n"
               << "1. Infinity Tic-Tac-Toe\n"
               << "2. Numerical Tic-Tac-Toe\n"
-              << "3. Exit\n"
-              << "Enter your choice (1-3): ";
-    return read_menu_choice(1, 3);
+              << "3. 4x4 Tic-Tac-Toe\n"
+              << "4. Pyramid Tic-Tac-Toe\n"
+              << "5. Exit\n"
+              << "Enter your choice (1-5): ";
+    return read_menu_choice(1, 5);
   }
 
   int display_post_game_menu() {
@@ -72,36 +63,13 @@ int read_menu_choice(int min_choice, int max_choice) {
     return read_menu_choice(1, 3);
   }
 
-  void run_infinity_xo() {
-    auto board = std::make_shared<Infinity_Board>();
-    auto ui = std::make_shared<Infinity_UI>();
+  template <typename T, typename BoardType, typename UIType>
+  void run_game(const std::string &title) {
+    auto board = std::make_shared<BoardType>();
+    auto ui = std::make_shared<UIType>();
+    std::cout << "\n--- " << title << " ---\n";
 
-    std::string p1_name = prompt_human_name("Player 1 (X)");
-    std::string p2_name = prompt_human_name("Player 2 (O)");
-
-    std::array<std::shared_ptr<bgf::Player<char>>, 2> players = {
-        std::make_shared<bgf::Player<char>>(p1_name, 'X',
-                                            bgf::PlayerType::HUMAN),
-        std::make_shared<bgf::Player<char>>(p2_name, 'O',
-                                            bgf::PlayerType::HUMAN)};
-
-    bgf::GameEngine<char> engine(board, players, ui);
-    engine.run();
-  }
-
-  void run_numerical_xo() {
-    auto board = std::make_shared<Numericalboard>();
-    auto ui = std::make_shared<NumericalXOConsoleUI>();
-    ui->display_message("Welcome to Numerical Tic-Tac-Toe!");
-
-    std::string p1_name = prompt_human_name("Player 1 (Odd: 1,3,5,7,9)");
-    std::string p2_name = prompt_human_name("Player 2 (Even: 2,4,6,8)");
-
-    std::array<std::shared_ptr<bgf::Player<int>>, 2> players = {
-        std::make_shared<bgf::Player<int>>(p1_name, 1, bgf::PlayerType::HUMAN),
-        std::make_shared<bgf::Player<int>>(p2_name, 2, bgf::PlayerType::HUMAN)};
-
-    bgf::GameEngine<int> engine(board, players, ui);
+    bgf::GameEngine<T> engine(board, ui->setup_players(), ui);
     engine.run();
   }
 }
@@ -112,16 +80,20 @@ int main() {
   bool running = true;
   while (running) {
     int game_choice = display_main_menu();
-    if (game_choice == -1 || game_choice == 3) {
+    if (game_choice == -1 || game_choice == 5) {
       break;
     }
 
     bool replay = true;
     while (replay) {
       if (game_choice == 1) {
-        run_infinity_xo();
+        run_game<char, Infinity_Board, Infinity_UI>("Infinity Tic-Tac-Toe");
       } else if (game_choice == 2) {
-        run_numerical_xo();
+        run_game<int, Numericalboard, NumericalXOConsoleUI>("Numerical Tic-Tac-Toe");
+      } else if (game_choice == 3) {
+        run_game<char, FourByFour_Board, FourByFour_UI>("4x4 Tic-Tac-Toe");
+      } else if (game_choice == 4) {
+        run_game<char, Pyramid_Board, Pyramid_UI>("Pyramid Tic-Tac-Toe");
       }
 
       int next_action = display_post_game_menu();
